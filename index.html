@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Progress Ledger</title>
+    <link rel="stylesheet" href="styles.css?v=34" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Progress folders">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Personal</p>
+            <h1>Progress Ledger</h1>
+          </div>
+        </div>
+
+        <nav class="folder-list" id="folderList" aria-label="Folders"></nav>
+
+        <button class="folder-add-button" id="newFolderButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          New folder
+        </button>
+
+        <button class="sidebar-action" id="newProgrammeButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          New programme
+        </button>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-title">
+            <button class="secondary-button back-button" id="backButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              Back
+            </button>
+            <div>
+              <p class="eyebrow" id="currentMonthLabel">Monthly view</p>
+              <h2 id="folderTitle">All progress</h2>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m21 21-4.35-4.35M11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z" />
+              </svg>
+              <input id="searchInput" type="search" placeholder="Search" autocomplete="off" />
+            </label>
+            <button class="icon-button" id="exportButton" type="button" aria-label="Export data">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <path d="M7 10l5 5 5-5M12 15V3" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="metrics" id="metricsView" aria-label="Progress summary">
+          <article class="metric-card">
+            <span>Active</span>
+            <strong id="activeCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Average</span>
+            <strong id="averageProgress">0%</strong>
+          </article>
+          <article class="metric-card">
+            <span>Paused</span>
+            <strong id="pausedCount">0</strong>
+          </article>
+          <article class="metric-card">
+            <span>Total records</span>
+            <strong id="noteCount">0</strong>
+          </article>
+        </section>
+
+        <section class="today-panel" id="todayPanel" aria-label="Upcoming to do list">
+          <div class="section-head compact">
+            <div>
+              <p class="eyebrow">Schedule</p>
+              <h3>To do list</h3>
+            </div>
+            <span class="today-count" id="todayCount">0 open</span>
+          </div>
+          <div class="today-list" id="todayList"></div>
+        </section>
+
+        <section class="content-grid">
+          <section class="programme-panel" aria-label="Programme list">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Programmes</p>
+                <h3 id="programmeCount">0 records</h3>
+              </div>
+              <div class="segmented" aria-label="Status filter">
+                <button class="segment active" type="button" data-status="all">All</button>
+                <button class="segment" type="button" data-status="active">Active</button>
+                <button class="segment" type="button" data-status="paused">Paused</button>
+              </div>
+            </div>
+            <div class="programme-list" id="programmeList"></div>
+          </section>
+
+          <aside class="detail-panel" aria-label="Programme editor">
+            <form id="programmeForm">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow">Progress record</p>
+                  <h3 id="formTitle">Programme</h3>
+                </div>
+                <button class="icon-button danger" id="deleteButton" type="button" aria-label="Delete programme">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15" />
+                  </svg>
+                </button>
+              </div>
+
+              <section class="quick-editor" aria-label="Project setup">
+                <details class="details-drawer">
+                  <summary>More details</summary>
+                  <div class="quick-grid">
+                    <label>
+                      Status
+                      <select id="statusInput" name="status">
+                        <option value="active">Active</option>
+                        <option value="paused">Paused</option>
+                        <option value="complete">Complete</option>
+                      </select>
+                    </label>
+                    <label>
+                      Folder
+                      <select id="folderInput" name="folder"></select>
+                    </label>
+                  </div>
+
+                  <div class="progress-editor" aria-label="Progress values">
+                    <label>
+                      Current
+                      <input id="currentInput" name="current" type="number" min="0" step="1" />
+                    </label>
+                    <span aria-hidden="true">/</span>
+                    <label>
+                      Target
+                      <input id="targetInput" name="target" type="number" min="1" step="1" />
+                    </label>
+                    <label>
+                      Unit
+                      <input id="unitInput" name="unit" type="text" />
+                    </label>
+                  </div>
+
+                  <label>
+                    Target
+                    <textarea id="targetTextInput" name="targetText" rows="3"></textarea>
+                  </label>
+
+                  <input id="frameworkInput" name="framework" type="hidden" />
+                </details>
+              </section>
+
+              <section class="progress-strip" aria-label="Progress quick controls">
+                <div>
+                  <p class="eyebrow">Progress</p>
+                  <strong id="progressStripValue">0%</strong>
+                  <span id="progressStripMeta">0/0 steps</span>
+                </div>
+                <div class="progress-strip-controls">
+                  <button class="icon-button" id="decrementProgressButton" type="button" aria-label="Decrease progress">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14" />
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="incrementProgressButton" type="button" aria-label="Increase progress">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="progress-bar progress-strip-bar" aria-hidden="true">
+                  <span id="progressStripBar"></span>
+                </div>
+              </section>
+
+              <section class="workflow-chart-section" aria-label="Workflow chart preview">
+                <div class="workflow-chart-head">
+                  <strong>Automated Workflow</strong>
+                  <span>Rule-based</span>
+                </div>
+                <div class="workflow-chart" id="workflowChart"></div>
+                <div class="workflow-tools" aria-label="Workflow controls">
+                  <button class="secondary-button" id="addStepButton" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14M5 12h14" />
+                    </svg>
+                    Add step
+                  </button>
+                  <button class="secondary-button" id="addBranchButton" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M6 4v6a4 4 0 0 0 4 4h8" />
+                      <path d="M14 10l4 4-4 4" />
+                      <path d="M6 20v-6" />
+                    </svg>
+                    Add branch
+                  </button>
+                  <button class="icon-button" id="moveStepLeftButton" type="button" aria-label="Move step left">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button class="icon-button" id="moveStepRightButton" type="button" aria-label="Move step right">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                  <button class="icon-button danger" id="removeStepButton" type="button" aria-label="Remove step">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15" />
+                    </svg>
+                  </button>
+                </div>
+                <label class="workflow-deadline-editor">
+                  Step deadline
+                  <input id="stepDeadlineInput" type="date" />
+                </label>
+              </section>
+
+              <label class="supplemental-field">
+                Owner / customer information
+                <textarea id="ownerInput" name="owner" rows="3"></textarea>
+              </label>
+
+              <label>
+                Pause point
+                <textarea id="pauseInput" name="pause" rows="3"></textarea>
+              </label>
+
+              <label class="supplemental-field">
+                Monthly note
+                <textarea id="noteInput" name="note" rows="4"></textarea>
+              </label>
+
+              <section class="timeline-section" aria-label="Current stage and next step">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow">Stage</p>
+                    <h3>Now and next</h3>
+                  </div>
+                </div>
+                <div class="timeline-list" id="timelineList"></div>
+              </section>
+
+              <div class="form-actions">
+                <button class="secondary-button" id="duplicateButton" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 8h11v11H8z" />
+                    <path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1" />
+                  </svg>
+                  Duplicate
+                </button>
+                <button class="primary-button" type="submit">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
+                    <path d="M17 21v-8H7v8M7 3v5h8" />
+                  </svg>
+                  Log progress
+                </button>
+              </div>
+            </form>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <template id="programmeTemplate">
+      <article class="programme-card">
+        <button class="card-delete-button" type="button" aria-label="Delete programme">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15" />
+          </svg>
+        </button>
+        <button class="card-button" type="button">
+          <div class="card-topline">
+            <span class="folder-pill"></span>
+            <span class="status-pill"></span>
+          </div>
+          <div class="card-main">
+            <div>
+              <h4></h4>
+              <p class="card-target"></p>
+            </div>
+            <div class="progress-ring" aria-hidden="true">
+              <svg viewBox="0 0 42 42">
+                <circle class="ring-track" cx="21" cy="21" r="16"></circle>
+                <circle class="ring-value" cx="21" cy="21" r="16"></circle>
+              </svg>
+              <span></span>
+            </div>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="card-foot">
+            <span class="card-current"></span>
+            <span class="card-note"></span>
+          </div>
+        </button>
+      </article>
+    </template>
+
+    <script src="app.js?v=34"></script>
+  </body>
+</html>
